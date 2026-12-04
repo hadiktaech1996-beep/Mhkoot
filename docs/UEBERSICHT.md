@@ -35,10 +35,10 @@ Die eigentliche Textgenerierung macht der verbundene Chat-Assistent.
 - ✅ `node scripts/test-mcp.mjs`: alle Worker-Prüfungen bestanden
 - ✅ Eingebettete Texte im Worker sind identisch mit `core/` + `skills/` (keine Abweichung)
 - ✅ Alle 7 `SAFETY.md` sind inhaltsgleich
-- ❌ `bash scripts/build.sh` **schlägt fehl**: `.openai/hosting.json` fehlt im Repository
+- ✅ `npm run build` + `npm run validate` laufen durch
 
 ## Offene Punkte (nach Priorität)
-1. **Build**: `.openai/hosting.json` fehlt weiterhin und muss aus dem Sites-Projekt übernommen werden (ohne Zugangsdaten). `build.sh` bricht jetzt mit einer klaren Meldung ab, statt mit einem `cp`-Fehler.
+1. ~~Build~~ **erledigt**: `.openai/hosting.json` ist optional. Die Hosting-Konfiguration verwaltet Sites selbst; liegt die Datei vor, wird sie mitgepackt.
 2. ~~Doppelte Inhalte~~ **erledigt**: `scripts/generate-instructions.mjs` erzeugt die Texte im Worker und die `references/SAFETY.md`-Kopien aus `core/` + `skills/`. Läuft automatisch beim Build; ein Test schlägt fehl, wenn etwas veraltet ist.
 3. ~~`package.json`~~ **erledigt**: heißt jetzt `medoberarzt-pro`, Skripte `generate`, `build`, `validate`, `test`.
 4. **Medizinische Evaluation**: Die 120 Fälle sind nur Spezifikationen; keine echte Bewertung gelaufen (siehe `docs/EVALUATION.md`).
