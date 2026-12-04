@@ -31,23 +31,23 @@ Die eigentliche Textgenerierung macht der verbundene Chat-Assistent.
 | `pharmacology` | MedPharma Safety | Arzneimittelsicherheit |
 
 ## Prüfergebnis
-- ✅ `pytest`: **13/13 bestanden** (inkl. echter stdio- und HTTP-Clients)
+- ✅ `pytest`: **14/14 bestanden** (13 + Synchronitäts-Test) (inkl. echter stdio- und HTTP-Clients)
 - ✅ `node scripts/test-mcp.mjs`: alle Worker-Prüfungen bestanden
 - ✅ Eingebettete Texte im Worker sind identisch mit `core/` + `skills/` (keine Abweichung)
 - ✅ Alle 7 `SAFETY.md` sind inhaltsgleich
 - ❌ `bash scripts/build.sh` **schlägt fehl**: `.openai/hosting.json` fehlt im Repository
 
 ## Offene Punkte (nach Priorität)
-1. **Build reparieren**: `.openai/hosting.json` aus dem Sites-Projekt ins Repo übernehmen (ohne Zugangsdaten), sonst ist kein Build aus diesem Repo möglich.
-2. **Doppelte Inhalte**: Skill-Texte stehen zweimal (Markdown-Dateien und fest im `worker/index.js`). Bei Änderungen an einem `SKILL.md` muss der Worker mitgeändert werden. Empfehlung: Worker-Texte im Build-Skript automatisch aus den Dateien erzeugen.
-3. **`package.json`** heißt noch `sites-worker-esm-starter` (Vorlagenname) und hat kein `test`-Skript.
+1. **Build**: `.openai/hosting.json` fehlt weiterhin und muss aus dem Sites-Projekt übernommen werden (ohne Zugangsdaten). `build.sh` bricht jetzt mit einer klaren Meldung ab, statt mit einem `cp`-Fehler.
+2. ~~Doppelte Inhalte~~ **erledigt**: `scripts/generate-instructions.mjs` erzeugt die Texte im Worker und die `references/SAFETY.md`-Kopien aus `core/` + `skills/`. Läuft automatisch beim Build; ein Test schlägt fehl, wenn etwas veraltet ist.
+3. ~~`package.json`~~ **erledigt**: heißt jetzt `medoberarzt-pro`, Skripte `generate`, `build`, `validate`, `test`.
 4. **Medizinische Evaluation**: Die 120 Fälle sind nur Spezifikationen; keine echte Bewertung gelaufen (siehe `docs/EVALUATION.md`).
 5. **Rechtliches vor Veröffentlichung**: Lizenz (`UNLICENSED`), Datenschutz-Verantwortlicher, MDR-Einstufung (siehe `docs/REGULATORY.md`, `docs/PRIVACY.md`).
 
 ## Schnellstart
 ```bash
 pip install -r requirements-dev.txt
-pytest -q
-node scripts/test-mcp.mjs
+npm test                        # Sync-Prüfung + Worker-Tests + pytest
+npm run generate                # nach Änderungen an core/ oder skills/
 python server/app.py            # lokal per stdio
 ```
