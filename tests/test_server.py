@@ -33,3 +33,7 @@ def test_real_stdio_protocol():
                 assert result.isError
                 assert not (await session.call_tool('list_reference_sources',{})).isError
     asyncio.run(run())
+def test_worker_instructions_in_sync():
+    import subprocess
+    result = subprocess.run(['node', str(ROOT/'scripts/generate-instructions.mjs'), '--check'], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
